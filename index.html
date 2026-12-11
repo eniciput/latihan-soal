@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBT Interaktif - Kelas 5 SD</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #16a34a;
+            --warning: #f59e0b;
+            --danger: #dc2626;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.4rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        /* Halaman Login */
+        #login-screen {
+            max-width: 450px;
+            margin: 50px auto;
+            text-align: center;
+        }
+
+        #login-screen h2 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin: 15px 0;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-success { background-color: var(--success); }
+        .btn-success:hover { background-color: #15803d; }
+        .btn-warning { background-color: var(--warning); color: #000; }
+        .btn-secondary { background-color: #64748b; }
+
+        /* Halaman Ujian */
+        #exam-screen {
+            display: none;
+            grid-template-columns: 1fr 280px;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            #exam-screen {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .exam-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            background: #e0e7ff;
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .timer {
+            background: #fee2e2;
+            color: var(--danger);
+            padding: 6px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-item:hover {
+            background-color: #f8fafc;
+            border-color: var(--primary);
+        }
+
+        .option-item.selected {
+            background-color: #eff6ff;
+            border-color: var(--primary);
+            font-weight: 600;
+        }
+
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            background: #e2e8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        .option-item.selected .option-letter {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* Navigasi Nomor Soal */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .nav-num {
+            aspect-ratio: 1;
+            border: 2px solid #cbd5e1;
+            background: white;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .nav-num.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.3);
+        }
+
+        .nav-num.answered {
+            background-color: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .nav-num.doubt {
+            background-color: var(--warning);
+            color: black;
+            border-color: var(--warning);
+        }
+
+        /* Halaman Hasil */
+        #result-screen {
+            display: none;
+            max-width: 700px;
+            margin: 30px auto;
+            text-align: center;
+        }
+
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            font-weight: bold;
+        }
+
+        .score-circle span:first-child {
+            font-size: 2.5rem;
+            line-height: 1;
+        }
+
+        .score-circle span:last-child {
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .review-box {
+            text-align: left;
+            margin-top: 25px;
+            border-top: 2px solid #e2e8f0;
+            padding-top: 20px;
+        }
+
+        .review-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            background: #f8fafc;
+            border-left: 5px solid #cbd5e1;
+        }
+
+        .review-item.correct { border-left-color: var(--success); }
+        .review-item.wrong { border-left-color: var(--danger); }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🏫 CBT SD Kelas 5 (Offline)</h1>
+    <div id="student-display"></div>
+</header>
+
+<div class="container">
+    <!-- 1. HALAMAN LOGIN -->
+    <div id="login-screen" class="card">
+        <h2>Selamat Datang!</h2>
+        <p>Silakan isi data diri sebelum memulai ujian.</p>
+        <div class="form-group">
+            <label for="student-name">Nama Lengkap Siswa</label>
+            <input type="text" id="student-name" placeholder="Contoh: Budi Santoso" required>
+        </div>
+        <div class="form-group">
+            <label for="student-class">Kelas</label>
+            <select id="student-class">
+                <option value="5A">Kelas 5A</option>
+                <option value="5B">Kelas 5B</option>
+                <option value="5C">Kelas 5C</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="subject-select">Mata Pelajaran</label>
+            <select id="subject-select">
+                <option value="campuran">Latihan Gabungan (MTK, IPAS, B. Indo, PPKn)</option>
+            </select>
+        </div>
+        <button class="btn" style="width: 100%; margin-top: 10px;" onclick="startExam()">Mulai Ujian</button>
+    </div>
+
+    <!-- 2. HALAMAN UJIAN -->
+    <div id="exam-screen">
+        <div class="card">
+            <div class="exam-header">
+                <span class="badge" id="q-number-badge">Soal No. 1</span>
+                <span class="timer" id="timer-display">15:00</span>
+            </div>
+            
+            <div class="question-text" id="question-text">Memuat soal...</div>
+            
+            <div class="options" id="options-container"></div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" id="prev-btn" onclick="prevQuestion()">⬅ Sebelumnya</button>
+                <button class="btn btn-warning" onclick="toggleDoubt()">Ragu-ragu</button>
+                <button class="btn" id="next-btn" onclick="nextQuestion()">Selanjutnya ➡</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Daftar Nomor Soal</h3>
+            <div class="nav-grid" id="nav-grid"></div>
+            <div style="margin-top: 20px; font-size: 0.85rem;">
+                <p>🟩 Hijau: Sudah dijawab</p>
+                <p>🟨 Kuning: Ragu-ragu</p>
+                <p>⬜ Putih: Belum dijawab</p>
+            </div>
+            <button class="btn btn-success" style="width: 100%; margin-top: 20px;" onclick="confirmFinish()">Selesai Ujian</button>
+        </div>
+    </div>
+
+    <!-- 3. HALAMAN HASIL -->
+    <div id="result-screen" class="card">
+        <h2>Hasil Ujian Selesai!</h2>
+Gunakan kode dengan hati-hati.
+0
+Nilai Akhir
+Ulangi Ujian
+Pembahasan Jawaban:
+
+
+
+const questions = [
+{
+subject: "Matematika",
+question: "Hasil dari 3/4 + 1/2 adalah ...",
+options: ["4/6", "1 1/4", "1 1/2", "3/8"],
+answer: 1
+},
+{
+subject: "IPAS",
+question: "Organ pernapasan utama pada manusia tempat terjadinya pertukaran oksigen dan karbon dioksida adalah ...",
+options: ["Trakea", "Bronkus", "Alveolus (Paru-paru)", "Hidung"],
+answer: 2
+},
+{
+subject: "Bahasa Indonesia",
+question: "Kalimat yang berisi gagasan utama dalam sebuah paragraf disebut ...",
+options: ["Kalimat penjelas", "Kalimat utama", "Kalimat tanya", "Kalimat perintah"],
+answer: 1
+},
+{
+subject: "Matematika",
+question: "Sebuah balok memiliki panjang 10 cm, lebar 5 cm, dan tinggi 4 cm. Volume balok tersebut adalah ...",
+options: ["19 cm³", "50 cm³", "100 cm³", "200 cm³"],
+answer: 3
+},
+{
+subject: "IPAS",
+question: "Hubungan makan dan dimakan antarmakhluk hidup dalam suatu ekosistem disebut ...",
+options: ["Simbiosis", "Rantai makanan", "Adaptasi", "Fotosintesis"],
+answer: 1
+},
+{
+subject: "Bahasa Indonesia",
+question: "Kata tanya yang digunakan untuk menanyakan sebab atau alasan terjadinya suatu peristiwa adalah ...",
+options: ["Di mana", "Kapan", "Mengapa", "Siapa"],
+answer: 2
+},
+{
+subject: "PPKn",
+question: "Musyawarah untuk mencapai mufakat merupakan pengamalan Pancasila sila ke-...",
+options: ["Dua", "Tiga", "Empat", "Lima"],
+answer: 2
+},
+{
+subject: "IPAS",
+question: "Perubahan wujud benda dari gas menjadi cair disebut ...",
+options: ["Mencair", "Menguap", "Mengembun", "Menyublim"],
+answer: 2
+},
+{
+subject: "Matematika",
+question: "Jarak kota A ke kota B adalah 120 km. Jika ditempuh dengan mobil berkecepatan 60 km/jam, waktu yang dibutuhkan adalah ...",
+options: ["1 jam", "2 jam", "3 jam", "4 jam"],
+answer: 1
+},
+{
+subject: "Bahasa Indonesia",
+question: "Sinonim dari kata 'rajin' adalah ...",
+options: ["Malas", "Giat", "Pandai", "Cepat"],
+answer: 1
+}
+];
+let currentIndex = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let doubtStatus = new Array(questions.length).fill(false);
+let timeRemaining = 15 * 60;
+let timerInterval;
+let studentName = "";
+let studentClass = "";
+function startExam() {
+const nameInput = document.getElementById("student-name").value.trim();
+if (!nameInput) {
+alert("Silakan masukkan nama kamu terlebih dahulu!");
+return;
+}
+studentName = nameInput;
+studentClass = document.getElementById("student-class").value;
+document.getElementById("student-display").innerText = 👤 ${studentName} (${studentClass});
+document.getElementById("login-screen").style.display = "none";
+document.getElementById("exam-screen").style.display = "grid";
+renderNavGrid();
+loadQuestion(0);
+startTimer();
+}
+function startTimer() {
+timerInterval = setInterval(() => {
+timeRemaining--;
+let minutes = Math.floor(timeRemaining / 60);
+let seconds = timeRemaining % 60;
+document.getElementById("timer-display").innerText =
+${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')};
+if (timeRemaining <= 0) {
+clearInterval(timerInterval);
+alert("Waktu habis! Jawaban kamu akan dikumpulkan otomatis.");
+finishExam();
+}
+}, 1000);
+}
+function loadQuestion(index) {
+currentIndex = index;
+const q = questions[index];
+document.getElementById("q-number-badge").innerText = Soal No. ${index + 1} (${q.subject});
+document.getElementById("question-text").innerText = q.question;
+const optionsContainer = document.getElementById("options-container");
+optionsContainer.innerHTML = "";
+const letters = ["A", "B", "C", "D"];
+q.options.forEach((opt, i) => {
+const div = document.createElement("div");
+div.className = "option-item" + (userAnswers[index] === i ? " selected" : "");
+div.onclick = () => selectOption(i);
+div.innerHTML = <div class="option-letter">${letters[i]}</div> <div>${opt}</div>;
+optionsContainer.appendChild(div);
+});
+document.getElementById("prev-btn").style.visibility = index === 0 ? "hidden" : "visible";
+document.getElementById("next-btn").innerText = index === questions.length - 1 ? "Selesai 🏁" : "Selanjutnya ➡";
+updateNavGrid();
+}
+function selectOption(optionIndex) {
+userAnswers[currentIndex] = optionIndex;
+loadQuestion(currentIndex);
+}
+function toggleDoubt() {
+doubtStatus[currentIndex] = !doubtStatus[currentIndex];
+updateNavGrid();
+}
+function prevQuestion() {
+if (currentIndex > 0) loadQuestion(currentIndex - 1);
+}
+function nextQuestion() {
+if (currentIndex < questions.length - 1) {
+loadQuestion(currentIndex + 1);
+} else {
+confirmFinish();
+}
+}
+function renderNavGrid() {
+const grid = document.getElementById("nav-grid");
+grid.innerHTML = "";
+questions.forEach((_, i) => {
+const btn = document.createElement("button");
+btn.className = "nav-num";
+btn.innerText = i + 1;
+btn.onclick = () => loadQuestion(i);
+grid.appendChild(btn);
+});
+}
+function updateNavGrid() {
+const buttons = document.querySelectorAll(".nav-num");
+buttons.forEach((btn, i) => {
+btn.className = "nav-num";
+if (i === currentIndex) btn.classList.add("active");
+if (doubtStatus[i]) {
+btn.classList.add("doubt");
+} else if (userAnswers[i] !== null) {
+btn.classList.add("answered");
+}
+});
+}
+function confirmFinish() {
+const unanswered = userAnswers.filter(a => a === null).length;
+let msg = "Apakah kamu yakin ingin menyelesaikan ujian?";
+if (unanswered > 0) {
+msg = Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin selesai?;
+}
+if (confirm(msg)) {
+finishExam();
+}
+}
+function finishExam() {
+clearInterval(timerInterval);
+document.getElementById("exam-screen").style.display = "none";
+document.getElementById("result-screen").style.display = "block";
+let correctCount = 0;
+const letters = ["A", "B", "C", "D"];
+const reviewContainer = document.getElementById("review-container");
+reviewContainer.innerHTML = "";
+questions.forEach((q, i) => {
+const isCorrect = userAnswers[i] === q.answer;
+if (isCorrect) correctCount++;
+const userAnsText = userAnswers[i] !== null ? ${letters[userAnswers[i]]}. ${q.options[userAnswers[i]]} : "Tidak dijawab";
+const correctAnsText = ${letters[q.answer]}. ${q.options[q.answer]};
+const div = document.createElement("div");
+div.className = review-item ${isCorrect ? 'correct' : 'wrong'};
+div.innerHTML = <strong>Soal ${i + 1}:</strong> ${q.question}<br> <span style="color: ${isCorrect ? '#16a34a' : '#dc2626'}"> Jawabanmu: ${userAnsText} ${isCorrect ? '✅' : '❌'} </span><br> ${!isCorrect ? Kunci Jawaban: ${correctAnsText} : ''};
+reviewContainer.appendChild(div);
+});
+const score = Math.round((correctCount / questions.length) * 100);
+document.getElementById("result-student-info").innerText = Nama: ${studentName} | Kelas: ${studentClass};
+document.getElementById("final-score").innerText = score;
+document.getElementById("result-summary").innerText = Kamu menjawab benar ${correctCount} dari ${questions.length} soal.;
+}
+
+---
+
+### Langkah 2: Cara Menyimpan yang Benar (Penting!)
+Agar file tidak terbaca sebagai teks biasa:
+1. Buka **Notepad** baru, lalu *Paste* (tempel) kode di atas.
+2. Klik **File > Save As**.
+3. Pada kolom **File name**, ketik pakai tanda kutip ganda di awal dan akhir seperti ini:
+   `"cbt-kelas5.html"`
+   *(Tanda kutip ini memaksa Windows menyimpan sebagai HTML, bukan `.txt`)*.
+4. Pastikan ikon file yang tersimpan di folder Anda berubah menjadi **ikon browser** (Chrome, Microsoft Edge, atau Firefox), bukan ikon kertas Notepad.
+5. Klik dua kali file tersebut untuk membuka soal CBT.
+
+<FollowUp>
+Apakah aplikasinya sudah berhasil terbuka di browser Anda, atau Anda menggunakan **HP/Tablet** (Android/iOS) untuk membuka file ini?
+</FollowUp>
