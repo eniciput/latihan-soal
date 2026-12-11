@@ -445,7 +445,7 @@ return;
 }
 studentName = nameInput;
 studentClass = document.getElementById("student-class").value;
-document.getElementById("student-display").innerText = 👤 ${studentName} (${studentClass});
+document.getElementById("student-display").innerText = "👤 " + studentName + "(" + studentClass + ")";
 document.getElementById("login-screen").style.display = "none";
 document.getElementById("exam-screen").style.display = "grid";
 renderNavGrid();
@@ -458,7 +458,7 @@ timeRemaining--;
 let minutes = Math.floor(timeRemaining / 60);
 let seconds = timeRemaining % 60;
 document.getElementById("timer-display").innerText =
-${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')};
+String(minutes).padStart(2, '0') +  ":"  + String(seconds).padStart(2, '0');
 if (timeRemaining <= 0) {
 clearInterval(timerInterval);
 alert("Waktu habis! Jawaban kamu akan dikumpulkan otomatis.");
