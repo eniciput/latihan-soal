@@ -469,7 +469,7 @@ finishExam();
     function loadQuestion(index) {
             currentIndex = index;
             const q = questions[index];
-            document.getElementById("q-number").innerText = "Soal No. " + (index + 1) + " (" + q.subject + ")";
+            document.getElementById("q-number-badge").innerText = "Soal No. " + (index + 1) + " (" + q.subject + ")";
             document.getElementById("question-text").innerText = q.question;
 
             const optionsContainer = document.getElementById("options-container");
