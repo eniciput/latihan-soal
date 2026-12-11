@@ -448,7 +448,7 @@ studentClass = document.getElementById("student-class").value;
 document.getElementById("student-display").innerText = "👤 " + studentName + "(" + studentClass + ")";
 document.getElementById("login-screen").style.display = "none";
 document.getElementById("exam-screen").style.display = "grid";
-renderNavGrid();
+updateNavGrid();
 loadQuestion(0);
 startTimer();
 }
