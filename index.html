@@ -355,16 +355,19 @@
     </div>
 
     <!-- 3. HALAMAN HASIL -->
-    <div id="result-screen" class="card">
+    <div id="result-screen" class="card" style='display: none;">
         <h2>Hasil Ujian Selesai!</h2>
-Gunakan kode dengan hati-hati.
-0
-Nilai Akhir
-Ulangi Ujian
-Pembahasan Jawaban:
-
-
-
+<p id="result-summary"></p>
+<div style="text-align: center; margin:20px 0;">
+<p>Nilai Akhir</p>
+<h1 id="final-score" style="font-size: 3rem; color: var(
+</div>
+<button class="btn" onclick="location.reload()" style="width
+<h3>Pembahasan Jawaban:<\h3>
+<div id="review-container"></div>
+</div> 
+</div>
+<script>
 const questions = [
 {
 subject: "Matematika",
