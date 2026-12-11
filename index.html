@@ -485,7 +485,7 @@ finishExam();
             });
 
             document.getElementById("prev-btn").style.visibility = index === 0 ? "hidden" : "visible";
-            document.getElementById("doubt-btn").innerText = doubtStatus[index] ? "⚠️ Batal Ragu-ragu" : "⚠️ Ragu-ragu";
+      
             document.getElementById("next-btn").innerText = index === questions.length - 1 ? "Selesai ✅" : "Selanjutnya ➡️";
             updateNavGrid();
         }
