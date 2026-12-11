@@ -466,99 +466,114 @@ finishExam();
 }
 }, 1000);
 }
-function loadQuestion(index) {
-currentIndex = index;
-const q = questions[index];
-document.getElementById("q-number-badge").innerText = Soal No. ${index + 1} (${q.subject});
-document.getElementById("question-text").innerText = q.question;
-const optionsContainer = document.getElementById("options-container");
-optionsContainer.innerHTML = "";
-const letters = ["A", "B", "C", "D"];
-q.options.forEach((opt, i) => {
-const div = document.createElement("div");
-div.className = "option-item" + (userAnswers[index] === i ? " selected" : "");
-div.onclick = () => selectOption(i);
-div.innerHTML = <div class="option-letter">${letters[i]}</div> <div>${opt}</div>;
-optionsContainer.appendChild(div);
-});
-document.getElementById("prev-btn").style.visibility = index === 0 ? "hidden" : "visible";
-document.getElementById("next-btn").innerText = index === questions.length - 1 ? "Selesai 🏁" : "Selanjutnya ➡";
-updateNavGrid();
-}
-function selectOption(optionIndex) {
-userAnswers[currentIndex] = optionIndex;
-loadQuestion(currentIndex);
-}
-function toggleDoubt() {
-doubtStatus[currentIndex] = !doubtStatus[currentIndex];
-updateNavGrid();
-}
-function prevQuestion() {
-if (currentIndex > 0) loadQuestion(currentIndex - 1);
-}
-function nextQuestion() {
-if (currentIndex < questions.length - 1) {
-loadQuestion(currentIndex + 1);
-} else {
-confirmFinish();
-}
-}
-function renderNavGrid() {
-const grid = document.getElementById("nav-grid");
-grid.innerHTML = "";
-questions.forEach((_, i) => {
-const btn = document.createElement("button");
-btn.className = "nav-num";
-btn.innerText = i + 1;
-btn.onclick = () => loadQuestion(i);
-grid.appendChild(btn);
-});
-}
-function updateNavGrid() {
-const buttons = document.querySelectorAll(".nav-num");
-buttons.forEach((btn, i) => {
-btn.className = "nav-num";
-if (i === currentIndex) btn.classList.add("active");
-if (doubtStatus[i]) {
-btn.classList.add("doubt");
-} else if (userAnswers[i] !== null) {
-btn.classList.add("answered");
-}
-});
-}
-function confirmFinish() {
-const unanswered = userAnswers.filter(a => a === null).length;
-let msg = "Apakah kamu yakin ingin menyelesaikan ujian?";
-if (unanswered > 0) {
-msg = Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin selesai?;
-}
-if (confirm(msg)) {
-finishExam();
-}
-}
-function finishExam() {
-clearInterval(timerInterval);
-document.getElementById("exam-screen").style.display = "none";
-document.getElementById("result-screen").style.display = "block";
-let correctCount = 0;
-const letters = ["A", "B", "C", "D"];
-const reviewContainer = document.getElementById("review-container");
-reviewContainer.innerHTML = "";
-questions.forEach((q, i) => {
-const isCorrect = userAnswers[i] === q.answer;
-if (isCorrect) correctCount++;
-const userAnsText = userAnswers[i] !== null ? ${letters[userAnswers[i]]}. ${q.options[userAnswers[i]]} : "Tidak dijawab";
-const correctAnsText = ${letters[q.answer]}. ${q.options[q.answer]};
-const div = document.createElement("div");
-div.className = review-item ${isCorrect ? 'correct' : 'wrong'};
-div.innerHTML = <strong>Soal ${i + 1}:</strong> ${q.question}<br> <span style="color: ${isCorrect ? '#16a34a' : '#dc2626'}"> Jawabanmu: ${userAnsText} ${isCorrect ? '✅' : '❌'} </span><br> ${!isCorrect ? Kunci Jawaban: ${correctAnsText} : ''};
-reviewContainer.appendChild(div);
-});
-const score = Math.round((correctCount / questions.length) * 100);
-document.getElementById("result-student-info").innerText = Nama: ${studentName} | Kelas: ${studentClass};
-document.getElementById("final-score").innerText = score;
-document.getElementById("result-summary").innerText = Kamu menjawab benar ${correctCount} dari ${questions.length} soal.;
-}    
-</script>
+    function loadQuestion(index) {
+            currentIndex = index;
+            const q = questions[index];
+            document.getElementById("q-number").innerText = "Soal No. " + (index + 1) + " (" + q.subject + ")";
+            document.getElementById("question-text").innerText = q.question;
+
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+            const letters = ["A", "B", "C", "D"];
+
+            q.options.forEach((opt, i) => {
+                const div = document.createElement("div");
+                div.className = "option-item" + (userAnswers[index] === i ? " selected" : "");
+                div.innerHTML = "<div class='option-letter'>" + letters[i] + "</div><div> + opt + </div>";
+                div.onclick = () => selectOption(i);
+                optionsContainer.appendChild(div);
+            });
+
+            document.getElementById("prev-btn").style.visibility = index === 0 ? "hidden" : "visible";
+            document.getElementById("doubt-btn").innerText = doubtStatus[index] ? "⚠️ Batal Ragu-ragu" : "⚠️ Ragu-ragu";
+            document.getElementById("next-btn").innerText = index === questions.length - 1 ? "Selesai ✅" : "Selanjutnya ➡️";
+            updateNavGrid();
+        }
+
+        function selectOption(optionIndex) {
+            userAnswers[currentIndex] = optionIndex;
+            loadQuestion(currentIndex);
+        }
+
+        function toggleDoubt() {
+            doubtStatus[currentIndex] = !doubtStatus[currentIndex];
+            loadQuestion(currentIndex);
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) loadQuestion(currentIndex - 1);
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) {
+                loadQuestion(currentIndex + 1);
+            } else {
+                confirmFinish();
+            }
+        }
+
+        function updateNavGrid() {
+            const grid = document.getElementById("nav-grid");
+            grid.innerHTML = "";
+            questions.forEach((_, i) => {
+                const btn = document.createElement("button");
+                btn.className = "nav-btn";
+                if (i === currentIndex) btn.classList.add("active");
+                if (doubtStatus[i]) {
+                    btn.classList.add("doubt");
+                } else if (userAnswers[i] !== null) {
+                    btn.classList.add("answered");
+                }
+                btn.innerText = i + 1;
+                btn.onclick = () => loadQuestion(i);
+                grid.appendChild(btn);
+            });
+        }
+
+        function confirmFinish() {
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            const confirmMsg = "Anda baru menjawab " + answeredCount + " dari " + questions.length + " soal. Yakin ingin menyelesaikan ujian?";
+            if (confirm(confirmMsg)) {
+                finishExam();
+            }
+        }
+
+        function finishExam() {
+            clearInterval(timerInterval);
+            document.getElementById("exam-screen").style.display = "none";
+            document.getElementById("result-screen").style.display = "block";
+
+            let correctCount = 0;
+            const reviewContainer = document.getElementById("review-container");
+            reviewContainer.innerHTML = "";
+            const letters = ["A", "B", "C", "D"];
+
+            questions.forEach((q, i) => {
+                const isCorrect = userAnswers[i] === q.answer;
+                if (isCorrect) correctCount++;
+
+                const userAnsText = userAnswers[i] !== null ? letters[userAnswers[i]] + ". " + q.options[userAnswers[i]] : "Tidak dijawab";
+                const correctAnsText = letters[q.answer] + ". " + q.options[q.answer];
+
+                const reviewItem = document.createElement("div");
+                reviewItem.style.padding = "15px";
+                reviewItem.style.marginBottom = "10px";
+                reviewItem.style.borderRadius = "8px";
+                reviewItem.style.borderLeft = isCorrect ? "5px solid #22c55e" : "5px solid #ef4444";
+                reviewItem.style.backgroundColor = "#f8fafc";
+
+                reviewItem.innerHTML =
+                    "<p><b>" + (i + 1) + ". [" + q.subject + "] " + q.question + "</b></p>" +
+                    "<p style='margin-top:5px;'>Jawaban Anda: <span style='color:" + (isCorrect ? "#16a34a" : "#dc2626") + "; font-weight:bold;'>" + userAnsText + "</span></p>" +
+                    (!isCorrect ? "<p>Jawaban Benar: <span style='color:#16a34a; font-weight:bold;'>" + correctAnsText + "</span></p>" : "");
+
+                reviewContainer.appendChild(reviewItem);
+            });
+
+            const score = Math.round((correctCount / questions.length) * 100);
+            document.getElementById("final-score").innerText = score;
+            document.getElementById("result-summary").innerText = "Nama: " + studentName + " (" + studentClass + ") | Benar: " + correctCount + " dari " + questions.length + " soal.";
+        }
+    </script>
 </body>
 </html>
