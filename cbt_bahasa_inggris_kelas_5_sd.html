@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBT Bahasa Inggris Kelas 5 SD - Seru & Interaktif!</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito untuk tampilan ramah anak -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js untuk Efek Suara Interaktif -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Canvas Confetti untuk Perayaan Nilai Bagus -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f0f9ff;
+            background-image: radial-gradient(#bae6fd 1.5px, transparent 1.5px), radial-gradient(#e0f2fe 1.5px, #f0f9ff 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            color: #1e293b;
+            user-select: none;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Animasi melayang lembut */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 3.5s ease-in-out infinite;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e0f2fe;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #38bdf8;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0284c7;
+        }
+        /* Efek tombol 3D ceria */
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+        }
+        .btn-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="bg-white/90 backdrop-blur-md border-b-4 border-sky-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Logo & Judul -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-500 flex items-center justify-center text-white text-xl shadow-md">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold text-sky-900 leading-tight">English CBT Grade 5</h1>
+                    <p class="text-xs font-semibold text-sky-600">Ujian Bahasa Inggris SD Interaktif</p>
+                </div>
+            </div>
+
+            <!-- Kontrol Kanan: Info Siswa, Timer (saat ujian), & Tombol Suara -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <!-- Info Siswa (Muncul saat ujian) -->
+                <div id="header-student-info" class="hidden md:flex items-center gap-2 bg-sky-50 px-3 py-1.5 rounded-xl border border-sky-200">
+                    <i class="fa-solid fa-child-reaching text-sky-500"></i>
+                    <span id="display-student-name" class="text-sm font-bold text-slate-700">Siswa</span>
+                    <span class="text-xs bg-sky-200 text-sky-800 px-2 py-0.5 rounded-lg font-bold" id="display-student-class">5A</span>
+                </div>
+
+                <!-- Timer Box (Muncul saat ujian) -->
+                <div id="header-timer" class="hidden items-center gap-2 bg-amber-100 border-2 border-amber-300 text-amber-900 px-3 sm:px-4 py-1.5 rounded-2xl font-display font-bold text-base sm:text-lg shadow-inner">
+                    <i class="fa-regular fa-clock text-amber-600 animate-pulse"></i>
+                    <span id="timer-text">30:00</span>
+                </div>
+
+                <!-- Tombol Toggle Suara -->
+                <button id="btn-sound-toggle" onclick="toggleSound()" title="Suara Efek" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-600 hover:text-sky-600 flex items-center justify-center transition border border-slate-200">
+                    <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- 1. HALAMAN AWAL / LOGIN SISWA -->
+        <section id="view-login" class="max-w-3xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-xl border-4 border-sky-200 overflow-hidden">
+                <!-- Banner Ceria -->
+                <div class="bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500 p-6 sm:p-8 text-white relative overflow-hidden">
+                    <div class="relative z-10 flex flex-col sm:flex-row items-center gap-6">
+                        <div class="w-24 h-24 sm:w-28 sm:h-28 bg-white/20 backdrop-blur-sm rounded-3xl p-3 flex items-center justify-center animate-float shrink-0 border-2 border-white/40">
+                            <!-- Ilustrasi Maskot Burung Hantu Pintar (SVG) -->
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <circle cx="50" cy="55" r="35" fill="#fbbf24"/>
+                                <path d="M25 30 L35 45 L18 45 Z" fill="#f59e0b"/>
+                                <path d="M75 30 L65 45 L82 45 Z" fill="#f59e0b"/>
+                                <circle cx="38" cy="50" r="12" fill="#ffffff"/>
+                                <circle cx="62" cy="50" r="12" fill="#ffffff"/>
+                                <circle cx="40" cy="50" r="5" fill="#1e293b"/>
+                                <circle cx="60" cy="50" r="5" fill="#1e293b"/>
+                                <polygon points="50,56 44,64 56,64" fill="#ea580c"/>
+                                <!-- Topi Wisuda -->
+                                <polygon points="50,12 20,24 50,36 80,24" fill="#1e293b"/>
+                                <rect x="35" y="28" width="30" height="8" fill="#334155"/>
+                                <line x1="78" y1="24" x2="78" y2="40" stroke="#facc15" stroke-width="3"/>
+                            </svg>
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <span class="inline-block bg-amber-300 text-amber-950 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+                                ✨ Kurikulum Merdeka & Nasional
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-bold mb-2">Selamat Datang di Ujian Bahasa Inggris!</h2>
+                            <p class="text-sky-100 text-sm sm:text-base">
+                                Uji kemampuan Bahasa Inggrismu dengan 20 soal seru dilengkapi gambar ilustrasi menarik!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Data Siswa & Petunjuk -->
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Kotak Petunjuk -->
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 sm:p-5">
+                        <h3 class="font-bold text-amber-900 flex items-center gap-2 text-base sm:text-lg mb-2">
+                            <i class="fa-solid fa-circle-info text-amber-500"></i> Petunjuk Pengerjaan:
+                        </h3>
+                        <ul class="text-sm text-amber-900/90 space-y-1.5 list-disc list-inside font-medium">
+                            <li>Tersedia total <strong>40 bank soal pilihan ganda</strong> (termasuk <strong>20 soal bergambar</strong> seru!).</li>
+                            <li>Pilih <strong>Paket Jumlah Soal</strong> (20, 30, atau 40 soal) dengan waktu pengerjaan otomatis.</li>
+                            <li>Gunakan tombol <strong>Ragu-ragu</strong> (kuning) jika ingin meninjau ulang jawaban nanti.</li>
+                            <li>Setelah selesai, kamu bisa melihat <strong>Skor Akhir, Bintang Penghargaan & Pembahasan Lengkap</strong>.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Form Input -->
+                    <form id="login-form" onsubmit="startExam(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="student-name" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                    Nama Lengkap Siswa <span class="text-rose-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i class="fa-solid fa-user"></i>
+                                    </span>
+                                    <input type="text" id="student-name" required placeholder="Contoh: Budi Santoso"
+                                        class="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-slate-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-100 outline-none font-semibold text-slate-800 transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="student-class" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                    Kelas <span class="text-rose-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i class="fa-solid fa-school"></i>
+                                    </span>
+                                    <input type="text" id="student-class" required placeholder="Contoh: Kelas 5A" value="Kelas 5A"
+                                        class="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-slate-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-100 outline-none font-semibold text-slate-800 transition">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pilihan Paket Jumlah Soal -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">
+                                Pilih Paket Jumlah Soal & Waktu Ujian:
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="question-pack" value="20" class="peer sr-only">
+                                    <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-sky-500 peer-checked:bg-sky-50 hover:bg-slate-50 transition text-center">
+                                        <div class="font-display font-bold text-base text-slate-800">Paket 20 Soal</div>
+                                        <div class="text-xs font-bold text-sky-600 mt-0.5"><i class="fa-regular fa-clock mr-1"></i>30 Menit</div>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="question-pack" value="30" class="peer sr-only">
+                                    <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-sky-500 peer-checked:bg-sky-50 hover:bg-slate-50 transition text-center">
+                                        <div class="font-display font-bold text-base text-slate-800">Paket 30 Soal</div>
+                                        <div class="text-xs font-bold text-sky-600 mt-0.5"><i class="fa-regular fa-clock mr-1"></i>45 Menit</div>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="question-pack" value="40" checked class="peer sr-only">
+                                    <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-sky-500 peer-checked:bg-sky-50 hover:bg-slate-50 transition text-center relative">
+                                        <span class="absolute -top-2.5 right-2 bg-amber-400 text-amber-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full">LENGKAP</span>
+                                        <div class="font-display font-bold text-base text-slate-800">Semua 40 Soal</div>
+                                        <div class="text-xs font-bold text-sky-600 mt-0.5"><i class="fa-regular fa-clock mr-1"></i>60 Menit</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Opsi Acak Soal -->
+                        <div class="flex items-center gap-3 pt-1">
+                            <input type="checkbox" id="shuffle-questions" checked class="w-5 h-5 rounded text-sky-600 focus:ring-sky-500 border-slate-300 cursor-pointer">
+                            <label for="shuffle-questions" class="text-sm font-bold text-slate-600 cursor-pointer">
+                                Acak urutan soal agar lebih menantang
+                            </label>
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit" class="w-full btn-3d bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-display font-bold text-lg sm:text-xl py-4 rounded-2xl flex items-center justify-center gap-3 cursor-pointer">
+                                <span>Mulai Ujian Sekarang</span>
+                                <i class="fa-solid fa-rocket"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. HALAMAN UJIAN CBT AKTIF -->
+        <section id="view-exam" class="hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- KOLOM KIRI (8 Cols): Kotak Soal & Pilihan Jawaban -->
+                <div class="lg:col-span-8 bg-white rounded-3xl shadow-lg border-4 border-sky-200 p-5 sm:p-8">
+                    <!-- Header Soal: Nomor, Kategori Topik, & Badge Bergambar -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-slate-100">
+                        <div class="flex items-center gap-2.5">
+                            <span class="bg-sky-600 text-white font-display font-bold px-4 py-1.5 rounded-xl text-base sm:text-lg shadow-sm">
+                                Soal No. <span id="q-number">1</span>
+                            </span>
+                            <span id="q-topic" class="bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-bold px-3 py-1 rounded-xl">
+                                Greetings
+                            </span>
+                        </div>
+                        <span id="q-visual-badge" class="hidden bg-pink-100 text-pink-700 border border-pink-200 text-xs font-extrabold px-3 py-1 rounded-full flex items-center gap-1.5">
+                            <i class="fa-solid fa-image"></i> Soal Bergambar
+                        </span>
+                    </div>
+
+                    <!-- Kontainer Ilustrasi Gambar SVG (Jika ada) -->
+                    <div id="q-image-container" class="hidden mb-6 bg-gradient-to-b from-sky-50 to-indigo-50/50 border-2 border-dashed border-sky-300 rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-center">
+                        <div id="q-svg-wrapper" class="w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center drop-shadow-sm">
+                            <!-- SVG dimasukkan via JS -->
+                        </div>
+                        <p id="q-image-caption" class="text-xs font-bold text-sky-700 mt-2 bg-white/80 px-3 py-1 rounded-full border border-sky-200"></p>
+                    </div>
+
+                    <!-- Teks Pertanyaan -->
+                    <div class="mb-6">
+                        <p id="q-text" class="text-lg sm:text-xl font-bold text-slate-800 leading-relaxed">
+                            Pertanyaan akan muncul di sini...
+                        </p>
+                    </div>
+
+                    <!-- Pilihan Jawaban (A, B, C, D) -->
+                    <div id="options-container" class="space-y-3 mb-8">
+                        <!-- Tombol opsi di-generate oleh JS -->
+                    </div>
+
+                    <!-- Tombol Navigasi Bawah Soal -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t-2 border-slate-100">
+                        <button id="btn-prev" onclick="prevQuestion()" class="btn-3d bg-slate-200 hover:bg-slate-300 disabled:opacity-40 disabled:pointer-events-none text-slate-800 font-bold px-4 sm:px-5 py-3 rounded-xl flex items-center gap-2 text-sm sm:text-base">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Sebelumnya</span>
+                        </button>
+
+                        <button id="btn-doubt" onclick="toggleDoubt()" class="btn-3d bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold px-4 sm:px-5 py-3 rounded-xl flex items-center gap-2 text-sm sm:text-base">
+                            <i class="fa-solid fa-circle-question"></i>
+                            <span id="doubt-text">Ragu-ragu</span>
+                        </button>
+
+                        <button id="btn-next" onclick="nextQuestion()" class="btn-3d bg-sky-500 hover:bg-sky-600 text-white font-bold px-4 sm:px-5 py-3 rounded-xl flex items-center gap-2 text-sm sm:text-base">
+                            <span>Selanjutnya</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KOLOM KANAN (4 Cols): Navigasi Nomor Soal & Tombol Selesai -->
+                <div class="lg:col-span-4 space-y-5">
+                    <div class="bg-white rounded-3xl shadow-lg border-4 border-sky-200 p-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display font-bold text-lg text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-table-cells text-sky-500"></i> Navigasi Soal
+                            </h3>
+                            <span class="text-xs font-extrabold bg-sky-100 text-sky-800 px-2.5 py-1 rounded-lg">
+                                <span id="answered-count">0</span>/<span id="total-questions-nav">40</span> Dijawab
+                            </span>
+                        </div>
+
+                        <!-- Grid Nomor Soal (Scrollable jika 40 soal) -->
+                        <div id="question-grid" class="grid grid-cols-5 gap-2 mb-5 max-h-64 overflow-y-auto p-1">
+                            <!-- Tombol nomor di-generate oleh JS -->
+                        </div>
+
+                        <!-- Legenda Warna -->
+                        <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 text-xs font-bold text-slate-600 space-y-2 mb-5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-4 h-4 rounded-md bg-emerald-500 inline-block"></span>
+                                <span>Sudah Dijawab</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-4 h-4 rounded-md bg-amber-400 inline-block"></span>
+                                <span>Ragu-ragu</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-4 h-4 rounded-md bg-slate-200 inline-block"></span>
+                                <span>Belum Dijawab</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-4 h-4 rounded-md bg-pink-100 border border-pink-300 text-pink-600 flex items-center justify-center text-[9px]">
+                                    <i class="fa-solid fa-image"></i>
+                                </span>
+                                <span>Soal Bergambar</span>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Selesai Ujian -->
+                        <button onclick="openFinishModal()" class="w-full btn-3d bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-display font-bold text-base sm:text-lg py-3.5 rounded-2xl flex items-center justify-center gap-2 shadow-md">
+                            <i class="fa-solid fa-flag-checkered"></i>
+                            <span>Selesai Ujian</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. HALAMAN HASIL & PEMBAHASAN -->
+        <section id="view-result" class="hidden max-w-4xl mx-auto space-y-8">
+            <!-- Kartu Skor Utama -->
+            <div class="bg-white rounded-3xl shadow-xl border-4 border-sky-200 overflow-hidden text-center">
+                <div class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 p-6 sm:p-8 text-white">
+                    <span class="inline-block bg-white/20 backdrop-blur-sm px-4 py-1 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-2">
+                        🎉 Hasil Ujian Bahasa Inggris Kelas 5
+                    </span>
+                    <h2 id="result-student-title" class="text-2xl sm:text-3xl font-bold">Hebat, Budi Santoso!</h2>
+                    <p id="result-student-subtitle" class="text-indigo-100 text-sm font-semibold mt-1">Kelas 5A • Waktu Selesai: 12 Menit 30 Detik</p>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <!-- Bintang Penghargaan (1-5 Bintang) -->
+                    <div id="result-stars" class="flex justify-center gap-2 text-3xl sm:text-4xl text-amber-400 mb-4">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+
+                    <!-- Lingkaran Skor -->
+                    <div class="inline-flex flex-col items-center justify-center w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-b from-sky-50 to-sky-100 border-8 border-sky-400 shadow-inner mb-4">
+                        <span class="text-xs font-extrabold text-sky-700 uppercase">Nilai Akhir</span>
+                        <span id="result-score" class="font-display text-5xl sm:text-6xl font-bold text-sky-900">100</span>
+                    </div>
+
+                    <h3 id="result-predicate" class="text-xl sm:text-2xl font-display font-bold text-emerald-600 mb-2">
+                        Luar Biasa! Nilai Sempurna!
+                    </h3>
+                    <p id="result-message" class="text-slate-600 text-sm sm:text-base max-w-lg mx-auto mb-6">
+                        Kamu sangat menguasai materi Bahasa Inggris Kelas 5 SD. Pertahankan prestasimu ya!
+                    </p>
+
+                    <!-- Statistik Benar / Salah -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto mb-8">
+                        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3">
+                            <div class="text-2xl font-display font-bold text-emerald-600" id="stat-correct">0</div>
+                            <div class="text-xs font-bold text-emerald-800">Benar</div>
+                        </div>
+                        <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-3">
+                            <div class="text-2xl font-display font-bold text-rose-600" id="stat-wrong">0</div>
+                            <div class="text-xs font-bold text-rose-800">Salah</div>
+                        </div>
+                        <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3">
+                            <div class="text-2xl font-display font-bold text-slate-600" id="stat-unanswered">0</div>
+                            <div class="text-xs font-bold text-slate-700">Kosong</div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Aksi -->
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <button onclick="toggleReview()" class="btn-3d bg-sky-500 hover:bg-sky-600 text-white font-display font-bold px-6 py-3.5 rounded-2xl flex items-center gap-2">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                            <span id="btn-review-text">Lihat Pembahasan Lengkap</span>
+                        </button>
+                        <button onclick="resetExam()" class="btn-3d bg-amber-400 hover:bg-amber-500 text-amber-950 font-display font-bold px-6 py-3.5 rounded-2xl flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            <span>Ulangi Ujian</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kontainer Pembahasan Soal (Muncul saat diklik) -->
+            <div id="review-section" class="hidden space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-white px-6 py-4 rounded-2xl border-2 border-sky-200 shadow-sm">
+                    <h3 class="font-display font-bold text-xl text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i> Pembahasan Soal & Kunci Jawaban
+                    </h3>
+                    <!-- Filter Pembahasan -->
+                    <div class="flex items-center gap-2">
+                        <button id="filter-all" onclick="setReviewFilter('all')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-sky-500 text-white transition cursor-pointer">
+                            Semua Soal (<span id="count-all-review">40</span>)
+                        </button>
+                        <button id="filter-wrong" onclick="setReviewFilter('wrong')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-600 hover:bg-rose-100 hover:text-rose-700 transition cursor-pointer">
+                            Hanya yang Salah/Kosong (<span id="count-wrong-review">0</span>)
+                        </button>
+                    </div>
+                </div>
+
+                <div id="review-list" class="space-y-4">
+                    <!-- Kartu pembahasan tiap soal di-generate oleh JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODAL KONFIRMASI SELESAI UJIAN ==================== -->
+    <div id="modal-finish" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 border-4 border-sky-200 shadow-2xl text-center transform transition-all">
+            <div class="w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-circle-exclamation"></i>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-slate-800 mb-2">Sudah Yakin Selesai?</h3>
+            <p id="modal-finish-msg" class="text-slate-600 text-sm sm:text-base mb-6">
+                Pastikan semua soal sudah kamu jawab dengan teliti sebelum mengumpulkan ujian.
+            </p>
+            <div class="flex gap-3">
+                <button onclick="closeFinishModal()" class="flex-1 btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 rounded-xl">
+                    Cek Lagi
+                </button>
+                <button onclick="submitExam()" class="flex-1 btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 rounded-xl">
+                    Ya, Kumpulkan!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL WAKTU HABIS ==================== -->
+    <div id="modal-timeout" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 border-4 border-rose-300 shadow-2xl text-center">
+            <div class="w-16 h-16 bg-rose-100 text-rose-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-hourglass-end"></i>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-rose-600 mb-2">Waktu Ujian Habis!</h3>
+            <p class="text-slate-600 text-sm sm:text-base mb-6">
+                Waktu ujian telah berakhir. Jawabanmu otomatis tersimpan dan akan langsung dinilai.
+            </p>
+            <button onclick="submitExam()" class="w-full btn-3d bg-sky-500 hover:bg-sky-600 text-white font-bold py-3.5 rounded-xl">
+                Lihat Hasil Nilai Saya
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="text-center py-5 text-xs font-semibold text-slate-500">
+        <p>© 2026 English CBT Grade 5 SD • Belajar Bahasa Inggris Jadi Menyenangkan 🌟</p>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGIC & BANK SOAL ==================== -->
+    <script>
+        // --- 1. BANK SOAL BAHASA INGGRIS KELAS 5 SD (40 SOAL LENGKAP + 20 SVG ILUSTRASI) ---
+        const rawQuestions = [
+            {
+                id: 1,
+                topic: "Time & Daily Routines",
+                hasImage: true,
+                imageCaption: "Look at the wall clock carefully!",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                        <circle cx="100" cy="100" r="88" fill="#38bdf8" stroke="#0284c7" stroke-width="6"/>
+                        <circle cx="100" cy="100" r="74" fill="#ffffff"/>
+                        <text x="100" y="42" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">12</text>
+                        <text x="160" y="106" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">3</text>
+                        <text x="100" y="168" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">6</text>
+                        <text x="40" y="106" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">9</text>
+                        <line x1="100" y1="100" x2="65" y2="122" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/>
+                        <line x1="100" y1="100" x2="100" y2="155" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+                        <circle cx="100" cy="100" r="6" fill="#f59e0b"/>
+                      </svg>`,
+                question: "Look at the clock! What time is it?",
+                options: [
+                    "It is eight o'clock",
+                    "It is half past eight",
+                    "It is half past seven",
+                    "It is a quarter past eight"
+                ],
+                correctIndex: 1,
+                explanation: "Jarum pendek berada di antara angka 8 dan 9, sedangkan jarum panjang menunjuk angka 6 (lewat 30 menit). Dalam Bahasa Inggris, pukul 08.30 dibaca 'It is half past eight'."
+            },
+            {
+                id: 2,
+                topic: "Greetings & Introduction",
+                hasImage: false,
+                question: "Dina meets her teacher, Mr. Anton, at 07.00 AM in front of the school gate. What should Dina say?",
+                options: [
+                    "Good evening, Mr. Anton.",
+                    "Good night, Mr. Anton.",
+                    "Good morning, Mr. Anton.",
+                    "Good afternoon, Mr. Anton."
+                ],
+                correctIndex: 2,
+                explanation: "Pukul 07.00 pagi (AM) adalah waktu pagi hari, sehingga sapaan yang tepat adalah 'Good morning' (Selamat pagi)."
+            },
+            {
+                id: 3,
+                topic: "Prepositions of Place",
+                hasImage: true,
+                imageCaption: "Where is the cute orange cat?",
+                svg: `<svg viewBox="0 0 220 180" class="w-full h-full">
+                        <rect x="30" y="95" width="160" height="14" rx="4" fill="#b45309"/>
+                        <rect x="45" y="109" width="12" height="55" fill="#92400e"/>
+                        <rect x="163" y="109" width="12" height="55" fill="#92400e"/>
+                        <circle cx="110" cy="144" r="18" fill="#fb923c"/>
+                        <polygon points="95,132 100,118 108,130" fill="#fb923c"/>
+                        <polygon points="125,132 120,118 112,130" fill="#fb923c"/>
+                        <circle cx="104" cy="142" r="2.5" fill="#1e293b"/>
+                        <circle cx="116" cy="142" r="2.5" fill="#1e293b"/>
+                        <path d="M106 149 Q110 153 114 149" stroke="#1e293b" stroke-width="2" fill="none"/>
+                        <path d="M128 152 Q145 145 142 132" stroke="#ea580c" stroke-width="5" stroke-linecap="round" fill="none"/>
+                      </svg>`,
+                question: "Look at the picture! Where is the cat?",
+                options: [
+                    "The cat is on the table",
+                    "The cat is under the table",
+                    "The cat is beside the table",
+                    "The cat is in the box"
+                ],
+                correctIndex: 1,
+                explanation: "Pada gambar terlihat kucing berada di bawah meja. Kata depan untuk 'di bawah' dalam Bahasa Inggris adalah 'under'."
+            },
+            {
+                id: 4,
+                topic: "Fruits & Vegetables",
+                hasImage: true,
+                imageCaption: "Fresh and healthy fruit!",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                        <path d="M25 90 A75 75 0 0 0 175 90 Z" fill="#16a34a"/>
+                        <path d="M35 90 A65 65 0 0 0 165 90 Z" fill="#bbf7d0"/>
+                        <path d="M42 90 A58 58 0 0 0 158 90 Z" fill="#ef4444"/>
+                        <ellipse cx="75" cy="108" rx="3" ry="5" fill="#1e293b"/>
+                        <ellipse cx="100" cy="122" rx="3" ry="5" fill="#1e293b"/>
+                        <ellipse cx="125" cy="108" rx="3" ry="5" fill="#1e293b"/>
+                        <ellipse cx="90" cy="102" rx="3" ry="5" fill="#1e293b"/>
+                        <ellipse cx="112" cy="102" rx="3" ry="5" fill="#1e293b"/>
+                      </svg>`,
+                question: "It is a big fruit. The skin is green, and the flesh is red and sweet. What fruit is it?",
+                options: [
+                    "Pineapple",
+                    "Banana",
+                    "Watermelon",
+                    "Strawberry"
+                ],
+                correctIndex: 2,
+                explanation: "Buah yang berkulit hijau, berdaging merah dan manis seperti pada gambar adalah semangka ('Watermelon')."
+            },
+            {
+                id: 5,
+                topic: "Simple Present Tense",
+                hasImage: false,
+                question: "Rina and Sinta ______ to school together every morning.",
+                options: [
+                    "go",
+                    "goes",
+                    "going",
+                    "went"
+                ],
+                correctIndex: 0,
+                explanation: "Subjek 'Rina and Sinta' berjumlah dua orang (jamak/they), sehingga dalam Simple Present Tense kata kerjanya tidak ditambah -es (tetap 'go')."
+            },
+            {
+                id: 6,
+                topic: "Shapes & Colors",
+                hasImage: true,
+                imageCaption: "Count the sides of this shape!",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                        <polygon points="100,25 25,165 175,165" fill="#facc15" stroke="#ca8a04" stroke-width="6" stroke-linejoin="round"/>
+                        <circle cx="85" cy="115" r="5" fill="#1e293b"/>
+                        <circle cx="115" cy="115" r="5" fill="#1e293b"/>
+                        <path d="M92 130 Q100 138 108 130" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round"/>
+                      </svg>`,
+                question: "Look at the shape! It has three sides and yellow color. It is a ______.",
+                options: [
+                    "Yellow circle",
+                    "Yellow square",
+                    "Yellow rectangle",
+                    "Yellow triangle"
+                ],
+                correctIndex: 3,
+                explanation: "Bentuk bangun datar yang memiliki 3 sisi adalah segitiga ('triangle'), dan warnanya kuning ('yellow'). Jadi jawabannya 'Yellow triangle'."
+            },
+            {
+                id: 7,
+                topic: "Family Members",
+                hasImage: false,
+                question: "My mother has a brother. He is Mr. Rudi. So, Mr. Rudi is my ______.",
+                options: [
+                    "Aunt",
+                    "Uncle",
+                    "Grandfather",
+                    "Cousin"
+                ],
+                correctIndex: 1,
+                explanation: "Saudara laki-laki dari ibu atau ayah kita disebut paman ('Uncle')."
+            },
+            {
+                id: 8,
+                topic: "Wild & Farm Animals",
+                hasImage: true,
+                imageCaption: "Which animal is this?",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                        <ellipse cx="80" cy="52" rx="12" ry="36" fill="#f8fafc" stroke="#94a3b8" stroke-width="4"/>
+                        <ellipse cx="80" cy="52" rx="6" ry="24" fill="#fbcfe8"/>
+                        <ellipse cx="120" cy="52" rx="12" ry="36" fill="#f8fafc" stroke="#94a3b8" stroke-width="4"/>
+                        <ellipse cx="120" cy="52" rx="6" ry="24" fill="#fbcfe8"/>
+                        <circle cx="100" cy="110" r="42" fill="#f8fafc" stroke="#94a3b8" stroke-width="4"/>
+                        <circle cx="85" cy="102" r="5" fill="#1e293b"/>
+                        <circle cx="115" cy="102" r="5" fill="#1e293b"/>
+                        <polygon points="100,112 94,118 106,118" fill="#f472b6"/>
+                        <path d="M92 124 Q100 130 108 124" stroke="#1e293b" stroke-width="2.5" fill="none"/>
+                        <polygon points="145,155 175,135 165,168" fill="#f97316"/>
+                        <path d="M170 140 L182 128 M173 145 L186 140" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+                      </svg>`,
+                question: "Look at the picture! This animal has two long ears and likes eating carrots. It is a ______.",
+                options: [
+                    "Rabbit",
+                    "Monkey",
+                    "Elephant",
+                    "Tiger"
+                ],
+                correctIndex: 0,
+                explanation: "Hewan bertelinga panjang yang suka makan wortel pada gambar adalah kelinci ('Rabbit')."
+            },
+            {
+                id: 9,
+                topic: "Parts of Body & Health",
+                hasImage: false,
+                question: "We use our ______ to listen to music and our teacher's voice.",
+                options: [
+                    "Eyes",
+                    "Nose",
+                    "Ears",
+                    "Hands"
+                ],
+                correctIndex: 2,
+                explanation: "Kita menggunakan telinga ('Ears') untuk mendengarkan musik dan suara guru."
+            },
+            {
+                id: 10,
+                topic: "Weather & Seasons",
+                hasImage: true,
+                imageCaption: "Look outside the window!",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                        <path d="M55 110 Q35 110 35 90 Q35 70 55 70 Q62 45 90 45 Q118 45 125 68 Q150 68 150 90 Q150 110 130 110 Z" fill="#64748b"/>
+                        <line x1="65" y1="122" x2="55" y2="145" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="95" y1="122" x2="85" y2="145" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="125" y1="122" x2="115" y2="145" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="78" y1="152" x2="68" y2="172" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="108" y1="152" x2="98" y2="172" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                      </svg>`,
+                question: "Don't forget to bring your umbrella! Today is ______.",
+                options: [
+                    "Sunny",
+                    "Rainy",
+                    "Windy",
+                    "Snowy"
+                ],
+                correctIndex: 1,
+                explanation: "Gambar menunjukkan awan mendung dengan tetesan air hujan, dan ada petunjuk membawa payung ('umbrella'). Cuaca hujan disebut 'Rainy'."
+            },
+            {
+                id: 11,
+                topic: "Hobbies & Sports",
+                hasImage: true,
+                imageCaption: "What is Kevin's hobby?",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                        <circle cx="100" cy="100" r="65" fill="#ffffff" stroke="#1e293b" stroke-width="5"/>
+                        <polygon points="100,72 124,90 115,118 85,118 76,90" fill="#1e293b"/>
+                        <line x1="100" y1="72" x2="100" y2="35" stroke="#1e293b" stroke-width="4"/>
+                        <line x1="124" y1="90" x2="160" y2="78" stroke="#1e293b" stroke-width="4"/>
+                        <line x1="115" y1="118" x2="140" y2="150" stroke="#1e293b" stroke-width="4"/>
+                        <line x1="85" y1="118" x2="60" y2="150" stroke="#1e293b" stroke-width="4"/>
+                        <line x1="76" y1="90" x2="40" y2="78" stroke="#1e293b" stroke-width="4"/>
+                      </svg>`,
+                question: "Kevin loves sports. Every Sunday afternoon, he goes to the field with his friends. His hobby is ______.",
+                options: [
+                    "Playing football",
+                    "Reading books",
+                    "Swimming",
+                    "Painting"
+                ],
+                correctIndex: 0,
+                explanation: "Gambar menunjukkan bola sepak dan teks menyebutkan pergi ke lapangan bersama teman. Hobi bermain sepak bola adalah 'Playing football'."
+            },
+            {
+                id: 12,
+                topic: "Time & Daily Routines",
+                hasImage: false,
+                question: "Before going to sleep at night, I always ______ my teeth so they stay clean and healthy.",
+                options: [
+                    "wash",
+                    "comb",
+                    "brush",
+                    "eat"
+                ],
+                correctIndex: 2,
+                explanation: "Menggosok gigi dalam Bahasa Inggris adalah 'brush my teeth'."
+            },
+            {
+                id: 13,
+                topic: "Numbers & Math",
+                hasImage: false,
+                question: "Twenty-five plus fifteen equals ______.",
+                options: [
+                    "Thirty",
+                    "Thirty-five",
+                    "Forty",
+                    "Forty-five"
+                ],
+                correctIndex: 2,
+                explanation: "Twenty-five (25) + fifteen (15) = 40. Angka 40 dalam Bahasa Inggris adalah 'Forty'."
+            },
+            {
+                id: 14,
+                topic: "Feelings & Emotions",
+                hasImage: true,
+                imageCaption: "Look at the boy's face!",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                        <circle cx="100" cy="100" r="70" fill="#fde047" stroke="#eab308" stroke-width="5"/>
+                        <line x1="62" y1="75" x2="82" y2="68" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="138" y1="75" x2="118" y2="68" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="75" cy="88" r="6" fill="#1e293b"/>
+                        <circle cx="125" cy="88" r="6" fill="#1e293b"/>
+                        <path d="M68 100 Q62 115 68 120 Q74 115 68 100 Z" fill="#38bdf8"/>
+                        <path d="M72 138 Q100 115 128 138" stroke="#1e293b" stroke-width="5" fill="none" stroke-linecap="round"/>
+                      </svg>`,
+                question: "Look at the picture! He lost his favorite toy. How does he feel?",
+                options: [
+                    "He is very happy",
+                    "He is sad",
+                    "He is sleepy",
+                    "He is full"
+                ],
+                correctIndex: 1,
+                explanation: "Ekspresi wajah pada gambar menangis dan cemberut karena kehilangan mainan kesayangannya. Sedih dalam Bahasa Inggris adalah 'sad'."
+            },
+            {
+                id: 15,
+                topic: "Food & Drink",
+                hasImage: false,
+                question: "I am very thirsty after running. I want to drink a glass of ______.",
+                options: [
+                    "fried rice",
+                    "bread",
+                    "orange juice",
+                    "noodles"
+                ],
+                correctIndex: 2,
+                explanation: "'Thirsty' artinya haus. Minuman yang cocok diminum dalam segelas adalah jus jeruk ('orange juice')."
+            },
+            {
+                id: 16,
+                topic: "Public Places",
+                hasImage: true,
+                imageCaption: "A quiet place full of books!",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                        <rect x="35" y="30" width="130" height="140" rx="8" fill="#d97706" stroke="#92400e" stroke-width="4"/>
+                        <rect x="45" y="42" width="110" height="52" fill="#fef3c7"/>
+                        <rect x="45" y="104" width="110" height="54" fill="#fef3c7"/>
+                        <rect x="52" y="52" width="14" height="42" fill="#ef4444"/>
+                        <rect x="68" y="48" width="16" height="46" fill="#3b82f6"/>
+                        <rect x="86" y="55" width="14" height="39" fill="#10b981"/>
+                        <rect x="105" y="50" width="18" height="44" fill="#8b5cf6"/>
+                        <rect x="55" y="114" width="16" height="44" fill="#f59e0b"/>
+                        <rect x="74" y="118" width="14" height="40" fill="#ec4899"/>
+                        <rect x="92" y="112" width="18" height="46" fill="#06b6d4"/>
+                      </svg>`,
+                question: "Students go to this place at school to read and borrow many books. What place is it?",
+                options: [
+                    "Canteen",
+                    "Library",
+                    "Hospital",
+                    "Post office"
+                ],
+                correctIndex: 1,
+                explanation: "Tempat di sekolah untuk membaca dan meminjam buku adalah perpustakaan ('Library')."
+            },
+            {
+                id: 17,
+                topic: "Simple Present Tense",
+                hasImage: false,
+                question: "My father ______ a doctor. He works in a big hospital.",
+                options: [
+                    "am",
+                    "are",
+                    "is",
+                    "were"
+                ],
+                correctIndex: 2,
+                explanation: "Subjek 'My father' adalah orang ketiga tunggal (He), sehingga to be yang tepat dalam Simple Present Tense adalah 'is'."
+            },
+            {
+                id: 18,
+                topic: "Transportation",
+                hasImage: true,
+                imageCaption: "Look at this vehicle!",
+                svg: `<svg viewBox="0 0 220 180" class="w-full h-full">
+                        <rect x="25" y="50" width="170" height="75" rx="14" fill="#facc15" stroke="#ca8a04" stroke-width="4"/>
+                        <rect x="40" y="62" width="30" height="28" rx="4" fill="#e0f2fe"/>
+                        <rect x="80" y="62" width="30" height="28" rx="4" fill="#e0f2fe"/>
+                        <rect x="120" y="62" width="30" height="28" rx="4" fill="#e0f2fe"/>
+                        <rect x="160" y="62" width="22" height="28" rx="4" fill="#bae6fd"/>
+                        <rect x="25" y="98" width="170" height="8" fill="#1e293b"/>
+                        <circle cx="65" cy="128" r="18" fill="#1e293b"/>
+                        <circle cx="65" cy="128" r="8" fill="#94a3b8"/>
+                        <circle cx="155" cy="128" r="18" fill="#1e293b"/>
+                        <circle cx="155" cy="128" r="8" fill="#94a3b8"/>
+                      </svg>`,
+                question: "Many students go to school together using this big yellow vehicle. It is a ______.",
+                options: [
+                    "Bicycle",
+                    "School bus",
+                    "Motorcycle",
+                    "Airplane"
+                ],
+                correctIndex: 1,
+                explanation: "Kendaraan besar berwarna kuning yang mengantar siswa ke sekolah adalah bus sekolah ('School bus')."
+            },
+            {
+                id: 19,
+                topic: "Days & Months",
+                hasImage: false,
+                question: "Today is Wednesday. Tomorrow will be ______.",
+                options: [
+                    "Tuesday",
+                    "Monday",
+                    "Thursday",
+                    "Friday"
+                ],
+                correctIndex: 2,
+                explanation: "'Wednesday' adalah hari Rabu. Besok ('Tomorrow') setelah hari Rabu adalah hari Kamis ('Thursday')."
+            },
+            {
+                id: 20,
+                topic: "Clothes",
+                hasImage: false,
+                question: "When the weather is very cold, we wear a thick ______ to keep our body warm.",
+                options: [
+                    "T-shirt",
+                    "Shorts",
+                    "Jacket",
+                    "Sandals"
+                ],
+                correctIndex: 2,
+                explanation: "Saat cuaca dingin ('cold'), kita memakai pakaian tebal seperti jaket ('Jacket') untuk menghangatkan tubuh."
+            },
+            // --- SOAL TAMBAHAN 21 - 40 (TERMASUK 10 SOAL BERGAMBAR BARU) ---
+            {
+                id: 21,
+                topic: "Time & Daily Routines",
+                hasImage: true,
+                imageCaption: "What time does Edo wake up?",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                        <circle cx="100" cy="100" r="88" fill="#f43f5e" stroke="#be123c" stroke-width="6"/>
+                        <circle cx="100" cy="100" r="74" fill="#ffffff"/>
+                        <text x="100" y="42" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">12</text>
+                        <text x="160" y="106" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">3</text>
+                        <text x="100" y="168" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">6</text>
+                        <text x="40" y="106" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">9</text>
+                        <!-- Jarum Pendek ke 6 -->
+                        <line x1="100" y1="100" x2="100" y2="142" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/>
+                        <!-- Jarum Panjang ke 12 -->
+                        <line x1="100" y1="100" x2="100" y2="48" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+                        <circle cx="100" cy="100" r="6" fill="#f59e0b"/>
+                      </svg>`,
+                question: "Edo wakes up early every morning at this time. Look at the clock! It is ______.",
+                options: [
+                    "six o'clock",
+                    "twelve o'clock",
+                    "half past six",
+                    "a quarter to six"
+                ],
+                correctIndex: 0,
+                explanation: "Jarum pendek tepat di angka 6 dan jarum panjang tepat di angka 12. Pukul 06.00 tepat dalam Bahasa Inggris adalah 'six o'clock'."
+            },
+            {
+                id: 22,
+                topic: "Prepositions of Place",
+                hasImage: true,
+                imageCaption: "Look at the red apple and the box!",
+                svg: `<svg viewBox="0 0 220 180" class="w-full h-full">
+                        <!-- Kotak Kardus -->
+                        <rect x="65" y="85" width="90" height="75" rx="6" fill="#d97706" stroke="#92400e" stroke-width="4"/>
+                        <line x1="65" y1="105" x2="155" y2="105" stroke="#92400e" stroke-width="3"/>
+                        <!-- Apel Merah di Atas Kotak -->
+                        <circle cx="110" cy="65" r="20" fill="#ef4444"/>
+                        <path d="M110 45 Q113 33 120 35" stroke="#78350f" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="122" cy="42" rx="9" ry="5" fill="#22c55e" transform="rotate(-20 122 42)"/>
+                      </svg>`,
+                question: "Where is the red apple?",
+                options: [
+                    "It is in the box",
+                    "It is under the box",
+                    "It is on the box",
+                    "It is behind the box"
+                ],
+                correctIndex: 2,
+                explanation: "Apel merah berada menempel di atas kotak. Kata depan untuk 'di atas' (menempel) adalah 'on'."
+            },
+            {
+                id: 23,
+                topic: "Food & Drink (Taste)",
+                hasImage: true,
+                imageCaption: "How does this yellow fruit taste?",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                        <!-- Buah Lemon Kuning -->
+                        <ellipse cx="100" cy="100" rx="65" ry="45" fill="#fde047" stroke="#eab308" stroke-width="5" transform="rotate(-15 100 100)"/>
+                        <circle cx="36" cy="117" r="8" fill="#eab308"/>
+                        <circle cx="164" cy="83" r="8" fill="#eab308"/>
+                        <!-- Daun Hijau -->
+                        <path d="M135 62 Q155 35 172 52 Q155 70 135 62 Z" fill="#22c55e" stroke="#15803d" stroke-width="3"/>
+                      </svg>`,
+                question: "Look at the lemon! It has yellow color and many vitamins, but the taste is very ______.",
+                options: [
+                    "Sweet",
+                    "Salty",
+                    "Sour",
+                    "Spicy"
+                ],
+                correctIndex: 2,
+                explanation: "Buah lemon memiliki rasa yang asam. Dalam Bahasa Inggris, asam adalah 'Sour' (Sweet = manis, Salty = asin, Spicy = pedas)."
+            },
+            {
+                id: 24,
+                topic: "Simple Continuous Tense",
+                hasImage: false,
+                question: "Look! The birds ______ in the blue sky right now.",
+                options: [
+                    "is flying",
+                    "are flying",
+                    "am flying",
+                    "flies"
+                ],
+                correctIndex: 1,
+                explanation: "Kata 'Look!' dan 'right now' menandakan kejadian yang sedang berlangsung (Present Continuous Tense). Subjek 'The birds' jamak, jadi menggunakan 'are flying'."
+            },
+            {
+                id: 25,
+                topic: "Weather & Seasons",
+                hasImage: true,
+                imageCaption: "Look at the bright sky!",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                        <!-- Matahari Bersinar Cerah -->
+                        <circle cx="100" cy="100" r="45" fill="#facc15" stroke="#f59e0b" stroke-width="5"/>
+                        <g stroke="#f59e0b" stroke-width="6" stroke-linecap="round">
+                            <line x1="100" y1="22" x2="100" y2="42"/>
+                            <line x1="100" y1="158" x2="100" y2="178"/>
+                            <line x1="22" y1="100" x2="42" y2="100"/>
+                            <line x1="158" y1="100" x2="178" y2="100"/>
+                            <line x1="45" y1="45" x2="60" y2="60"/>
+                            <line x1="140" y1="140" x2="155" y2="155"/>
+                            <line x1="155" y1="45" x2="140" y2="60"/>
+                            <line x1="60" y1="140" x2="45" y2="155"/>
+                        </g>
+                        <circle cx="86" cy="92" r="4" fill="#1e293b"/>
+                        <circle cx="114" cy="92" r="4" fill="#1e293b"/>
+                        <path d="M88 110 Q100 122 112 110" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                      </svg>`,
+                question: "The sun shines brightly in the sky. It is a great day to play outside. The weather is ______.",
+                options: [
+                    "Cloudy",
+                    "Rainy",
+                    "Sunny",
+                    "Stormy"
+                ],
+                correctIndex: 2,
+                explanation: "Matahari bersinar cerah menunjukkan cuaca cerah ('Sunny')."
+            },
+            {
+                id: 26,
+                topic: "Public Places",
+                hasImage: true,
+                imageCaption: "Where do sick people go?",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                        <!-- Gedung Rumah Sakit -->
+                        <rect x="40" y="45" width="120" height="125" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="4"/>
+                        <rect x="75" y="25" width="50" height="30" rx="6" fill="#ef4444"/>
+                        <!-- Tanda Palang Merah -->
+                        <rect x="96" y="30" width="8" height="20" fill="#ffffff"/>
+                        <rect x="90" y="36" width="20" height="8" fill="#ffffff"/>
+                        <!-- Jendela & Pintu -->
+                        <rect x="55" y="70" width="25" height="25" rx="3" fill="#bae6fd"/>
+                        <rect x="120" y="70" width="25" height="25" rx="3" fill="#bae6fd"/>
+                        <rect x="85" y="120" width="30" height="50" fill="#38bdf8"/>
+                      </svg>`,
+                question: "Look at the building with the red cross sign! Doctors and nurses work here to help sick people. It is a ______.",
+                options: [
+                    "Police station",
+                    "Hospital",
+                    "Supermarket",
+                    "Bank"
+                ],
+                correctIndex: 1,
+                explanation: "Gedung dengan tanda palang merah tempat dokter dan perawat merawat orang sakit adalah rumah sakit ('Hospital')."
+            },
+            {
+                id: 27,
+                topic: "Wild & Farm Animals",
+                hasImage: false,
+                question: "This wild animal is very tall. It has a very long neck and eats leaves from tall trees. It is a ______.",
+                options: [
+                    "Zebra",
+                    "Lion",
+                    "Giraffe",
+                    "Crocodile"
+                ],
+                correctIndex: 2,
+                explanation: "Hewan liar berleher sangat panjang yang memakan daun dari pohon tinggi adalah jerapah ('Giraffe')."
+            },
+            {
+                id: 28,
+                topic: "Parts of Body & Health",
+                hasImage: true,
+                imageCaption: "Ouch! What is wrong with him?",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                        <!-- Kepala Anak Sakit Gigi -->
+                        <circle cx="100" cy="100" r="62" fill="#fed7aa" stroke="#fb923c" stroke-width="4"/>
+                        <!-- Pipi Bengkak Merah -->
+                        <circle cx="132" cy="118" r="22" fill="#fca5a5"/>
+                        <!-- Mata Meringis -->
+                        <path d="M70 85 L85 92 L70 98" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                        <path d="M130 85 L115 92 L130 98" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                        <!-- Mulut Meringis -->
+                        <path d="M80 125 Q95 115 112 128" stroke="#1e293b" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <!-- Tanda Sakit -->
+                        <path d="M158 95 L175 85 M162 110 L182 110" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+                      </svg>`,
+                question: "Budi ate too many sweet candies yesterday. Now his cheek is swollen and he has a ______.",
+                options: [
+                    "Headache",
+                    "Toothache",
+                    "Stomachache",
+                    "Fever"
+                ],
+                correctIndex: 1,
+                explanation: "Makan terlalu banyak permen manis membuat gigi sakit dan pipi bengkak. Sakit gigi dalam Bahasa Inggris adalah 'Toothache'."
+            },
+            {
+                id: 29,
+                topic: "Clothes",
+                hasImage: true,
+                imageCaption: "We wear these on our feet!",
+                svg: `<svg viewBox="0 0 220 180" class="w-full h-full">
+                        <!-- Sepatu Kets Biru -->
+                        <path d="M40 125 L175 125 Q185 125 182 110 Q175 92 135 90 L110 60 L65 65 L50 105 Q35 110 40 125 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="4"/>
+                        <!-- Sol Putih -->
+                        <rect x="38" y="122" width="146" height="14" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+                        <!-- Tali Sepatu -->
+                        <line x1="112" y1="74" x2="128" y2="70" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="120" y1="84" x2="136" y2="80" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                      </svg>`,
+                question: "Before going to school, Ani puts on her socks and a pair of blue ______.",
+                options: [
+                    "Gloves",
+                    "Shoes",
+                    "Hats",
+                    "Glasses"
+                ],
+                correctIndex: 1,
+                explanation: "Benda yang dipakai di kaki setelah kaus kaki ('socks') adalah sepatu ('Shoes')."
+            },
+            {
+                id: 30,
+                topic: "Hobbies & Sports",
+                hasImage: false,
+                question: "Siti likes water sports. Every Saturday, she goes to the pool with her swimsuit. Her hobby is ______.",
+                options: [
+                    "Cycling",
+                    "Cooking",
+                    "Swimming",
+                    "Singing"
+                ],
+                correctIndex: 2,
+                explanation: "Pergi ke kolam ('pool') dengan baju renang ('swimsuit') menunjukkan hobi berenang ('Swimming')."
+            },
+            {
+                id: 31,
+                topic: "Transportation",
+                hasImage: true,
+                imageCaption: "It flies high in the sky!",
+                svg: `<svg viewBox="0 0 220 180" class="w-full h-full">
+                        <!-- Pesawat Terbang -->
+                        <path d="M35 95 L165 95 Q190 95 195 105 Q190 115 165 115 L45 115 L25 80 L42 80 L55 95 Z" fill="#f8fafc" stroke="#64748b" stroke-width="4"/>
+                        <!-- Sayap -->
+                        <polygon points="95,105 130,105 105,145 85,145" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+                        <polygon points="100,95 125,95 108,65 92,65" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+                        <!-- Jendela Pesawat -->
+                        <circle cx="80" cy="104" r="3" fill="#0284c7"/>
+                        <circle cx="95" cy="104" r="3" fill="#0284c7"/>
+                        <circle cx="110" cy="104" r="3" fill="#0284c7"/>
+                        <circle cx="125" cy="104" r="3" fill="#0284c7"/>
+                        <circle cx="140" cy="104" r="3" fill="#0284c7"/>
+                      </svg>`,
+                question: "We go to the airport if we want to travel to another island by ______.",
+                options: [
+                    "Train",
+                    "Ship",
+                    "Airplane",
+                    "Bus"
+                ],
+                correctIndex: 2,
+                explanation: "Kendaraan udara yang berangkat dari bandara ('airport') adalah pesawat terbang ('Airplane')."
+            },
+            {
+                id: 32,
+                topic: "Food & Drink (Quantifiers)",
+                hasImage: false,
+                question: "Mother buys a ______ of bread and a ______ of milk at the supermarket.",
+                options: [
+                    "cup / slice",
+                    "loaf / carton",
+                    "bowl / plate",
+                    "glass / spoon"
+                ],
+                correctIndex: 1,
+                explanation: "Satuan takaran yang tepat: sepotong/sebuah roti tawar utuh adalah 'a loaf of bread', dan sekotak susu adalah 'a carton of milk'."
+            },
+            {
+                id: 33,
+                topic: "Shapes & Colors",
+                hasImage: true,
+                imageCaption: "Look at the whiteboard shape!",
+                svg: `<svg viewBox="0 0 220 180" class="w-full h-full">
+                        <!-- Persegi Panjang Hijau -->
+                        <rect x="30" y="45" width="160" height="90" rx="6" fill="#22c55e" stroke="#15803d" stroke-width="6"/>
+                        <circle cx="95" cy="85" r="5" fill="#ffffff"/>
+                        <circle cx="125" cy="85" r="5" fill="#ffffff"/>
+                        <path d="M100 102 Q110 112 120 102" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                      </svg>`,
+                question: "Our classroom whiteboard has two long sides and two short sides. Look at the picture! Its shape is a ______.",
+                options: [
+                    "Circle",
+                    "Triangle",
+                    "Rectangle",
+                    "Star"
+                ],
+                correctIndex: 2,
+                explanation: "Bangun datar yang memiliki dua sisi panjang dan dua sisi pendek adalah persegi panjang ('Rectangle')."
+            },
+            {
+                id: 34,
+                topic: "Family Members",
+                hasImage: false,
+                question: "Mr. Hendra and Mrs. Dewi are my parents. They have a daughter named Lala. Lala is my ______.",
+                options: [
+                    "Sister",
+                    "Brother",
+                    "Mother",
+                    "Aunt"
+                ],
+                correctIndex: 0,
+                explanation: "Anak perempuan ('daughter') dari orang tua kita adalah saudara perempuan ('Sister')."
+            },
+            {
+                id: 35,
+                topic: "Feelings & Emotions",
+                hasImage: true,
+                imageCaption: "Big smile on her face!",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                        <circle cx="100" cy="100" r="70" fill="#fde047" stroke="#eab308" stroke-width="5"/>
+                        <circle cx="75" cy="82" r="7" fill="#1e293b"/>
+                        <circle cx="125" cy="82" r="7" fill="#1e293b"/>
+                        <circle cx="60" cy="105" r="8" fill="#fca5a5" opacity="0.7"/>
+                        <circle cx="140" cy="105" r="8" fill="#fca5a5" opacity="0.7"/>
+                        <path d="M68 112 Q100 148 132 112 Z" fill="#ef4444" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>
+                      </svg>`,
+                question: "Dina gets 100 in her English exam! Look at her face. She feels very ______.",
+                options: [
+                    "Angry",
+                    "Scared",
+                    "Happy",
+                    "Tired"
+                ],
+                correctIndex: 2,
+                explanation: "Wajah tersenyum lebar karena mendapat nilai 100 menunjukkan perasaan senang/bahagia ('Happy')."
+            },
+            {
+                id: 36,
+                topic: "Simple Present Tense",
+                hasImage: false,
+                question: "______ your sister like eating vegetables? Yes, she does.",
+                options: [
+                    "Do",
+                    "Does",
+                    "Is",
+                    "Are"
+                ],
+                correctIndex: 1,
+                explanation: "Subjek 'your sister' adalah orang ketiga tunggal (She), sehingga kalimat tanya Simple Present Tense dengan kata kerja 'like' diawali dengan 'Does'."
+            },
+            {
+                id: 37,
+                topic: "Fruits & Vegetables",
+                hasImage: true,
+                imageCaption: "Rabbits love this orange vegetable!",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                        <!-- Wortel Oranye -->
+                        <path d="M75 65 Q100 55 125 65 L105 168 Q100 175 95 168 Z" fill="#f97316" stroke="#c2410c" stroke-width="4"/>
+                        <line x1="85" y1="88" x2="102" y2="88" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="98" y1="115" x2="112" y2="115" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="90" y1="140" x2="103" y2="140" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Daun Hijau Wortel -->
+                        <path d="M100 60 Q85 30 70 42 Q85 55 100 60 Z" fill="#22c55e"/>
+                        <path d="M100 60 Q100 22 100 22 Q112 38 100 60 Z" fill="#16a34a"/>
+                        <path d="M100 60 Q115 30 130 42 Q115 55 100 60 Z" fill="#22c55e"/>
+                      </svg>`,
+                question: "Look at the picture! This orange vegetable is good for our eyes. It is a ______.",
+                options: [
+                    "Cabbage",
+                    "Carrot",
+                    "Spinach",
+                    "Tomato"
+                ],
+                correctIndex: 1,
+                explanation: "Sayuran berwarna oranye yang baik untuk kesehatan mata adalah wortel ('Carrot')."
+            },
+            {
+                id: 38,
+                topic: "Prepositions of Place",
+                hasImage: false,
+                question: "The whiteboard is hanging ______ the wall in front of the students.",
+                options: [
+                    "under",
+                    "in",
+                    "on",
+                    "between"
+                ],
+                correctIndex: 2,
+                explanation: "Papan tulis menempel pada dinding ('on the wall')."
+            },
+            {
+                id: 39,
+                topic: "Public Places",
+                hasImage: false,
+                question: "My mother goes to the ______ to buy fresh vegetables, fruits, fish, and meat.",
+                options: [
+                    "Market",
+                    "Library",
+                    "Cinema",
+                    "Zoo"
+                ],
+                correctIndex: 0,
+                explanation: "Tempat untuk membeli sayuran segar, buah, ikan, dan daging adalah pasar ('Market')."
+            },
+            {
+                id: 40,
+                topic: "Days & Months",
+                hasImage: false,
+                question: "Indonesian Independence Day is celebrated every year in the month of ______.",
+                options: [
+                    "January",
+                    "May",
+                    "August",
+                    "December"
+                ],
+                correctIndex: 2,
+                explanation: "Hari Kemerdekaan Indonesia diperingati setiap tanggal 17 Agustus ('August')."
+            }
+        ];
+
+        // --- 2. STATE APLIKASI CBT ---
+        let questions = [];
+        let currentIndex = 0;
+        let userAnswers = []; // Menyimpan index pilihan (0-3) atau null
+        let doubtFlags = [];  // Menyimpan status ragu-ragu (true/false)
+        let studentName = "";
+        let studentClass = "";
+        let timerInterval = null;
+        let timeRemaining = 60 * 60;
+        let startTimeStamp = null;
+        let soundEnabled = true;
+        let currentReviewFilter = 'all';
+
+        // --- 3. EFEK SUARA INTERAKTIF (TONE.JS) ---
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                const synth = new Tone.Synth({
+                    oscillator: { type: 'sine' },
+                    envelope: { attack: 0.01, decay: 0.1, sustain: 0.1, release: 0.2 }
+                }).toDestination();
+
+                if (type === 'click') {
+                    synth.triggerAttackRelease("C5", "16n");
+                } else if (type === 'select') {
+                    synth.triggerAttackRelease("E5", "16n");
+                } else if (type === 'doubt') {
+                    synth.triggerAttackRelease("G4", "16n");
+                } else if (type === 'finish') {
+                    const now = Tone.now();
+                    synth.triggerAttackRelease("C5", "16n", now);
+                    synth.triggerAttackRelease("E5", "16n", now + 0.1);
+                    synth.triggerAttackRelease("G5", "16n", now + 0.2);
+                    synth.triggerAttackRelease("C6", "8n", now + 0.3);
+                }
+            } catch (e) {
+                console.log("Audio skipped:", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            if (soundEnabled) {
+                icon.className = "fa-solid fa-volume-high text-sky-600";
+                playSound('click');
+            } else {
+                icon.className = "fa-solid fa-volume-xmark text-slate-400";
+            }
+        }
+
+        // --- 4. FUNGSI MEMULAI UJIAN ---
+        function startExam(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('student-name').value.trim();
+            const classInput = document.getElementById('student-class').value.trim();
+            const shouldShuffle = document.getElementById('shuffle-questions').checked;
+            const selectedPack = parseInt(document.querySelector('input[name="question-pack"]:checked').value, 10);
+
+            if (!nameInput || !classInput) return;
+
+            studentName = nameInput;
+            studentClass = classInput;
+
+            // Salin & acak soal jika dipilih
+            let pool = JSON.parse(JSON.stringify(rawQuestions));
+            if (shouldShuffle) {
+                for (let i = pool.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [pool[i], pool[j]] = [pool[j], pool[i]];
+                }
+            }
+
+            // Ambil sesuai paket jumlah soal (20, 30, atau 40)
+            questions = pool.slice(0, selectedPack);
+
+            // Atur waktu otomatis: 20 soal = 30 mnt, 30 soal = 45 mnt, 40 soal = 60 mnt
+            const minutesPerPack = { 20: 30, 30: 45, 40: 60 };
+            timeRemaining = (minutesPerPack[selectedPack] || 60) * 60;
+
+            // Reset state jawaban
+            currentIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            doubtFlags = new Array(questions.length).fill(false);
+            startTimeStamp = Date.now();
+
+            // Update tampilan Header & Navigasi
+            document.getElementById('display-student-name').textContent = studentName;
+            document.getElementById('display-student-class').textContent = studentClass;
+            document.getElementById('total-questions-nav').textContent = questions.length;
+            document.getElementById('header-student-info').classList.remove('hidden');
+            document.getElementById('header-timer').classList.remove('hidden');
+            document.getElementById('header-timer').classList.add('flex');
+
+            // Ganti tampilan ke Ujian
+            document.getElementById('view-login').classList.add('hidden');
+            document.getElementById('view-result').classList.add('hidden');
+            document.getElementById('view-exam').classList.remove('hidden');
+
+            playSound('click');
+            startTimer();
+            renderQuestionGrid();
+            renderQuestion(0);
+        }
+
+        // --- 5. TIMER HITUNG MUNDUR ---
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('modal-timeout').classList.remove('hidden');
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timeRemaining / 60);
+            const secs = timeRemaining % 60;
+            const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const timerText = document.getElementById('timer-text');
+            const timerBox = document.getElementById('header-timer');
+
+            timerText.textContent = formatted;
+
+            // Peringatan merah jika waktu kurang dari 3 menit
+            if (timeRemaining <= 180) {
+                timerBox.classList.remove('bg-amber-100', 'border-amber-300', 'text-amber-900');
+                timerBox.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-700');
+            } else {
+                timerBox.classList.add('bg-amber-100', 'border-amber-300', 'text-amber-900');
+                timerBox.classList.remove('bg-rose-100', 'border-rose-400', 'text-rose-700');
+            }
+        }
+
+        // --- 6. RENDER SOAL & PILIHAN JAWABAN ---
+        function renderQuestion(index) {
+            currentIndex = index;
+            const q = questions[index];
+
+            // Header soal
+            document.getElementById('q-number').textContent = index + 1;
+            document.getElementById('q-topic').textContent = q.topic;
+
+            // Gambar ilustrasi SVG
+            const imgContainer = document.getElementById('q-image-container');
+            const visualBadge = document.getElementById('q-visual-badge');
+            if (q.hasImage && q.svg) {
+                imgContainer.classList.remove('hidden');
+                visualBadge.classList.remove('hidden');
+                document.getElementById('q-svg-wrapper').innerHTML = q.svg;
+                document.getElementById('q-image-caption').textContent = q.imageCaption || "";
+            } else {
+                imgContainer.classList.add('hidden');
+                visualBadge.classList.add('hidden');
+            }
+
+            // Teks soal
+            document.getElementById('q-text').textContent = q.question;
+
+            // Render opsi jawaban A, B, C, D
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((optText, optIdx) => {
+                const isSelected = userAnswers[index] === optIdx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectOption(optIdx);
+
+                btn.className = `w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center gap-4 cursor-pointer ${
+                    isSelected
+                        ? 'bg-sky-50 border-sky-500 shadow-md ring-2 ring-sky-200'
+                        : 'bg-white border-slate-200 hover:border-sky-300 hover:bg-sky-50/40'
+                }`;
+
+                btn.innerHTML = `
+                    <span class="w-10 h-10 rounded-xl font-display font-bold text-base flex items-center justify-center shrink-0 transition-colors ${
+                        isSelected
+                            ? 'bg-sky-500 text-white'
+                            : 'bg-slate-100 text-slate-700'
+                    }">
+                        ${letters[optIdx]}
+                    </span>
+                    <span class="font-bold text-base sm:text-lg ${isSelected ? 'text-sky-950' : 'text-slate-700'}">
+                        ${optText}
+                    </span>
+                    ${isSelected ? '<i class="fa-solid fa-circle-check text-sky-500 text-xl ml-auto"></i>' : ''}
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Update tombol navigasi bawah
+            document.getElementById('btn-prev').disabled = (index === 0);
+            const btnNext = document.getElementById('btn-next');
+            if (index === questions.length - 1) {
+                btnNext.innerHTML = `<span>Selesai</span><i class="fa-solid fa-flag-checkered"></i>`;
+                btnNext.onclick = openFinishModal;
+                btnNext.className = "btn-3d bg-rose-500 hover:bg-rose-600 text-white font-bold px-4 sm:px-5 py-3 rounded-xl flex items-center gap-2 text-sm sm:text-base";
+            } else {
+                btnNext.innerHTML = `<span>Selanjutnya</span><i class="fa-solid fa-arrow-right"></i>`;
+                btnNext.onclick = nextQuestion;
+                btnNext.className = "btn-3d bg-sky-500 hover:bg-sky-600 text-white font-bold px-4 sm:px-5 py-3 rounded-xl flex items-center gap-2 text-sm sm:text-base";
+            }
+
+            // Update status tombol ragu-ragu
+            const doubtBtn = document.getElementById('btn-doubt');
+            if (doubtFlags[index]) {
+                doubtBtn.classList.add('ring-4', 'ring-amber-200', 'bg-amber-500');
+                document.getElementById('doubt-text').textContent = "Tandai Yakin";
+            } else {
+                doubtBtn.classList.remove('ring-4', 'ring-amber-200', 'bg-amber-500');
+                document.getElementById('doubt-text').textContent = "Ragu-ragu";
+            }
+
+            renderQuestionGrid();
+        }
+
+        function selectOption(optIdx) {
+            userAnswers[currentIndex] = optIdx;
+            playSound('select');
+            renderQuestion(currentIndex);
+        }
+
+        function toggleDoubt() {
+            doubtFlags[currentIndex] = !doubtFlags[currentIndex];
+            playSound('doubt');
+            renderQuestion(currentIndex);
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                playSound('click');
+                renderQuestion(currentIndex - 1);
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) {
+                playSound('click');
+                renderQuestion(currentIndex + 1);
+            }
+        }
+        // --- 7. RENDER NAVIGASI GRID NOMOR ---
+        function renderQuestionGrid() {
+            const grid = document.getElementById('question-grid');
+            grid.innerHTML = '';
+
+            let answeredTotal = 0;
+
+            questions.forEach((q, idx) => {
+                const isAnswered = userAnswers[idx] !== null;
+                const isDoubt = doubtFlags[idx];
+                const isActive = idx === currentIndex;
+
+                if (isAnswered) answeredTotal++;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => {
+                    playSound('click');
+                    renderQuestion(idx);
+                };
+
+                let colorClass = "bg-slate-200 text-slate-700 hover:bg-slate-300";
+                if (isDoubt) {
+                    colorClass = "bg-amber-400 text-amber-950 hover:bg-amber-500";
+                } else if (isAnswered) {
+                    colorClass = "bg-emerald-500 text-white hover:bg-emerald-600";
+                }
+
+                const activeRing = isActive ? "ring-4 ring-sky-500 border-2 border-white scale-105 z-10" : "";
+                const imgDot = q.hasImage ? `<span class="absolute top-0.5 right-1 text-[8px] opacity-80"><i class="fa-solid fa-image"></i></span>` : '';
+
+                btn.className = `relative h-10 rounded-xl font-display font-bold text-sm transition-all cursor-pointer flex items-center justify-center ${colorClass} ${activeRing}`;
+                btn.innerHTML = `<span>${idx + 1}</span>${imgDot}`;
+                grid.appendChild(btn);
+            });
+
+            document.getElementById('answered-count').textContent = answeredTotal;
+        }
+
+        // --- 8. MODAL SELESAI & PENILAIAN ---
+        function openFinishModal() {
+            playSound('click');
+            const unansweredCount = userAnswers.filter(a => a === null).length;
+            const doubtCount = doubtFlags.filter(d => d === true).length;
+            const msgEl = document.getElementById('modal-finish-msg');
+
+            if (unansweredCount > 0 || doubtCount > 0) {
+                msgEl.innerHTML = `Masih ada <strong class="text-rose-600">${unansweredCount} soal belum dijawab</strong> dan <strong class="text-amber-600">${doubtCount} soal ragu-ragu</strong>. Yakin ingin mengumpulkan sekarang?`;
+            } else {
+                msgEl.textContent = `Semua ${questions.length} soal sudah terjawab! Apakah kamu yakin ingin menyelesaikan ujian dan melihat nilaimu?`;
+            }
+
+            document.getElementById('modal-finish').classList.remove('hidden');
+        }
+
+        function closeFinishModal() {
+            playSound('click');
+            document.getElementById('modal-finish').classList.add('hidden');
+        }
+
+        function submitExam() {
+            clearInterval(timerInterval);
+            document.getElementById('modal-finish').classList.add('hidden');
+            document.getElementById('modal-timeout').classList.add('hidden');
+            document.getElementById('header-timer').classList.add('hidden');
+            document.getElementById('header-timer').classList.remove('flex');
+
+            playSound('finish');
+
+            // Hitung durasi pengerjaan
+            const elapsedSeconds = Math.max(1, Math.floor((Date.now() - startTimeStamp) / 1000));
+            const usedMins = Math.floor(elapsedSeconds / 60);
+            const usedSecs = elapsedSeconds % 60;
+
+            // Hitung skor
+            let correctCount = 0;
+            let wrongCount = 0;
+            let unansweredCount = 0;
+
+            questions.forEach((q, idx) => {
+                if (userAnswers[idx] === null) {
+                    unansweredCount++;
+                } else if (userAnswers[idx] === q.correctIndex) {
+                    correctCount++;
+                } else {
+                    wrongCount++;
+                }
+            });
+
+            // Skor skala 100
+            const finalScore = Math.round((correctCount / questions.length) * 100);
+
+            // Tampilkan Halaman Hasil
+            document.getElementById('view-exam').classList.add('hidden');
+            document.getElementById('view-result').classList.remove('hidden');
+            document.getElementById('review-section').classList.add('hidden');
+            document.getElementById('btn-review-text').textContent = "Lihat Pembahasan Lengkap";
+
+            document.getElementById('result-student-title').textContent = `Hebat, ${studentName}!`;
+            document.getElementById('result-student-subtitle').textContent = `${studentClass} • Waktu Selesai: ${usedMins} Menit ${usedSecs} Detik`;
+            document.getElementById('result-score').textContent = finalScore;
+            document.getElementById('stat-correct').textContent = correctCount;
+            document.getElementById('stat-wrong').textContent = wrongCount;
+            document.getElementById('stat-unanswered').textContent = unansweredCount;
+
+            // Predikat & Bintang (1 - 5 Bintang)
+            const starsEl = document.getElementById('result-stars');
+            const predicateEl = document.getElementById('result-predicate');
+            const messageEl = document.getElementById('result-message');
+
+            const fullStar = `<i class="fa-solid fa-star"></i>`;
+            const emptyStar = `<i class="fa-regular fa-star text-slate-300"></i>`;
+
+            if (finalScore >= 90) {
+                starsEl.innerHTML = fullStar.repeat(5);
+                predicateEl.textContent = "Sempurna! Bintang Lima! 🏆";
+                predicateEl.className = "text-xl sm:text-2xl font-display font-bold text-emerald-600 mb-2";
+                messageEl.textContent = "Luar biasa! Kamu sangat menguasai seluruh materi Bahasa Inggris Kelas 5 SD.";
+                triggerConfetti();
+            } else if (finalScore >= 80) {
+                starsEl.innerHTML = fullStar.repeat(4) + emptyStar;
+                predicateEl.textContent = "Hebat Sekali! Bintang Empat! 🌟";
+                predicateEl.className = "text-xl sm:text-2xl font-display font-bold text-emerald-600 mb-2";
+                messageEl.textContent = "Hasilmu sangat memuaskan! Tinggal sedikit lagi menuju nilai sempurna.";
+                triggerConfetti();
+            } else if (finalScore >= 65) {
+                starsEl.innerHTML = fullStar.repeat(3) + emptyStar.repeat(2);
+                predicateEl.textContent = "Bagus! Bintang Tiga! 👏";
+                predicateEl.className = "text-xl sm:text-2xl font-display font-bold text-sky-600 mb-2";
+                messageEl.textContent = "Hasilmu sudah baik! Yuk buka pembahasan soal untuk mempelajari soal yang masih keliru.";
+                triggerConfetti();
+            } else if (finalScore >= 45) {
+                starsEl.innerHTML = fullStar.repeat(2) + emptyStar.repeat(3);
+                predicateEl.textContent = "Cukup Baik! Terus Berlatih! 📚";
+                predicateEl.className = "text-xl sm:text-2xl font-display font-bold text-amber-600 mb-2";
+                messageEl.textContent = "Jangan menyerah! Klik tombol 'Lihat Pembahasan Lengkap' di bawah untuk belajar bersama.";
+            } else {
+                starsEl.innerHTML = fullStar + emptyStar.repeat(4);
+                predicateEl.textContent = "Tetap Semangat Belajar! 💪";
+                predicateEl.className = "text-xl sm:text-2xl font-display font-bold text-rose-600 mb-2";
+                messageEl.textContent = "Ayo baca pembahasan di bawah agar kamu semakin paham dan siap mencoba lagi!";
+            }
+
+            // Update hitungan filter pembahasan
+            document.getElementById('count-all-review').textContent = questions.length;
+            document.getElementById('count-wrong-review').textContent = wrongCount + unansweredCount;
+            currentReviewFilter = 'all';
+            updateFilterButtons();
+
+            renderReviewList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            }
+        }
+
+        // --- 9. PEMBAHASAN SOAL & FILTER ---
+        function setReviewFilter(filterType) {
+            playSound('click');
+            currentReviewFilter = filterType;
+            updateFilterButtons();
+            renderReviewList();
+        }
+
+        function updateFilterButtons() {
+            const btnAll = document.getElementById('filter-all');
+            const btnWrong = document.getElementById('filter-wrong');
+            if (currentReviewFilter === 'all') {
+                btnAll.className = "px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-sky-500 text-white transition cursor-pointer";
+                btnWrong.className = "px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-600 hover:bg-rose-100 hover:text-rose-700 transition cursor-pointer";
+            } else {
+                btnWrong.className = "px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-rose-500 text-white transition cursor-pointer";
+                btnAll.className = "px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-600 hover:bg-sky-100 hover:text-sky-700 transition cursor-pointer";
+            }
+        }
+
+        function toggleReview() {
+            playSound('click');
+            const reviewSec = document.getElementById('review-section');
+            const btnText = document.getElementById('btn-review-text');
+            if (reviewSec.classList.contains('hidden')) {
+                reviewSec.classList.remove('hidden');
+                btnText.textContent = "Sembunyikan Pembahasan";
+                reviewSec.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                reviewSec.classList.add('hidden');
+                btnText.textContent = "Lihat Pembahasan Lengkap";
+            }
+        }
+
+        function renderReviewList() {
+            const list = document.getElementById('review-list');
+            list.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            let shownCount = 0;
+
+            questions.forEach((q, idx) => {
+                const uAns = userAnswers[idx];
+                const isCorrect = uAns === q.correctIndex;
+                const isUnanswered = uAns === null;
+
+                if (currentReviewFilter === 'wrong' && isCorrect) {
+                    return; // Lewati soal yang sudah benar jika filter "Hanya yang Salah/Kosong" aktif
+                }
+                shownCount++;
+
+                let statusBadge = '';
+                let borderClass = '';
+                if (isCorrect) {
+                    statusBadge = `<span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full"><i class="fa-solid fa-check mr-1"></i> Benar</span>`;
+                    borderClass = 'border-emerald-200';
+                } else if (isUnanswered) {
+                    statusBadge = `<span class="bg-slate-200 text-slate-700 text-xs font-extrabold px-3 py-1 rounded-full"><i class="fa-solid fa-minus mr-1"></i> Tidak Dijawab</span>`;
+                    borderClass = 'border-slate-300';
+                } else {
+                    statusBadge = `<span class="bg-rose-100 text-rose-800 text-xs font-extrabold px-3 py-1 rounded-full"><i class="fa-solid fa-xmark mr-1"></i> Salah</span>`;
+                    borderClass = 'border-rose-200';
+                }
+
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-3xl p-5 sm:p-6 border-2 ${borderClass} shadow-sm space-y-4`;
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-bold text-sky-700 bg-sky-50 px-3 py-1 rounded-xl border border-sky-200">
+                                Soal #${idx + 1}
+                            </span>
+                            <span class="text-xs font-bold text-slate-500">${q.topic}</span>
+                        </div>
+                        ${statusBadge}
+                    </div>
+
+                    ${q.hasImage && q.svg ? `
+                        <div class="w-32 h-32 mx-auto bg-sky-50/70 rounded-2xl p-2 border border-sky-200 flex items-center justify-center">
+                            ${q.svg}
+                        </div>
+                    ` : ''}
+
+                    <p class="font-bold text-slate-800 text-base sm:text-lg">${q.question}</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                        <div class="p-3 rounded-xl border ${isCorrect ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
+                            <span class="block text-xs font-extrabold opacity-75 mb-0.5">Jawaban Kamu:</span>
+                            <span class="font-bold">
+                                ${isUnanswered ? '<em>(Kosong)</em>' : `${letters[uAns]}. ${q.options[uAns]}`}
+                            </span>
+                        </div>
+                        <div class="p-3 rounded-xl border bg-emerald-50 border-emerald-300 text-emerald-900">
+                            <span class="block text-xs font-extrabold opacity-75 mb-0.5">Kunci Jawaban Benar:</span>
+                            <span class="font-bold">${letters[q.correctIndex]}. ${q.options[q.correctIndex]}</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-sm text-amber-950">
+                        <span class="font-extrabold text-amber-800"><i class="fa-solid fa-chalkboard-user mr-1"></i> Penjelasan:</span>
+                        ${q.explanation}
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+
+            if (shownCount === 0) {
+                list.innerHTML = `
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-3xl p-8 text-center">
+                        <div class="text-4xl mb-2">🎉</div>
+                        <h4 class="font-display font-bold text-lg text-emerald-800">Tidak Ada Jawaban yang Salah!</h4>
+                        <p class="text-sm text-emerald-700 font-medium">Selamat! Kamu menjawab semua soal dengan benar.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // --- 10. ULANGI UJIAN ---
+        function resetExam() {
+            playSound('click');
+            document.getElementById('view-result').classList.add('hidden');
+            document.getElementById('header-student-info').classList.add('hidden');
+            document.getElementById('view-login').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
